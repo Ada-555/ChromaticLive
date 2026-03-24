@@ -164,7 +164,7 @@
         
         .toggle-selectors-btn:hover { background: rgba(255,255,255,0.1); }
         
-        .viz-selector.hidden, .bg-selector.hidden { display: none; }
+        #vizSelector.hidden, #bgSelector.hidden { display: none; }
         
         /* Info Bars */
         .info-bar {
@@ -378,6 +378,27 @@
         .theme-option:hover { transform: scale(1.08); }
         .theme-option.active { border-color: #fff; box-shadow: 0 0 15px rgba(255,255,255,0.3); }
         
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+        
+        .fav-btn {
+            padding: 10px 5px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.65rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .fav-btn:hover { background: rgba(255,255,255,0.1); transform: scale(1.05); }
+        .fav-btn.active { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); }
+        
         /* Overlay */
         .overlay-backdrop {
             position: fixed;
@@ -521,6 +542,17 @@
             <div class="settings-section-title">Themes</div>
             <div class="theme-grid" id="themeGrid"></div>
         </div>
+        
+        <div class="settings-section">
+            <div class="settings-section-title">Favorite Combos</div>
+            <div class="favorites-grid" id="favoritesGrid">
+                <button class="fav-btn" onclick="loadFavorite(0)">💠 Pulse+Waves</button>
+                <button class="fav-btn" onclick="loadFavorite(1)">🌌 Cosmic+Constell</button>
+                <button class="fav-btn" onclick="loadFavorite(2)">🌀 Portal+Particles</button>
+                <button class="fav-btn" onclick="loadFavorite(3)">✨ Sacred+Fireflies</button>
+                <button class="fav-btn" onclick="loadFavorite(4)">🌊 Nebula+Matrix</button>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -533,6 +565,16 @@
         
         // Background elements storage
         let bgParticles = [], bgStars = [], bgMatrix = [], bgBubbles = [], bgFireflies = [];
+        
+        // Favorites: [viz, bg]
+        const favorites = [
+            ['pulses', 'waves'],
+            ['cosmic', 'constellation'],
+            ['portal', 'particles'],
+            ['sacred', 'fireflies'],
+            ['nebula', 'matrix']
+        ];
+        let currentFavorite = -1;
         
         // Themes
         const themes = {
@@ -728,6 +770,17 @@
             currentBg = bg;
             document.querySelectorAll('#bgSelector .selector-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.textContent.toLowerCase() === bg);
+            });
+        }
+        
+        function loadFavorite(index) {
+            currentFavorite = index;
+            const [viz, bg] = favorites[index];
+            setViz(viz);
+            setBackground(bg);
+            // Update active state
+            document.querySelectorAll('.fav-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
             });
         }
         
